@@ -1,16 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vijay</title>
-  <style>
-    body { font-family: Arial, sans-serif; background:#0f172a; color:#e2e8f0; text-align:center; padding-top:100px; }
-    h1 { color:#38bdf8; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIYAM — Consent & Privacy Management</title>
+<meta name="description" content="NIYAM is a consent management platform for DPDP, GDPR and cookie compliance. Capture, store and honour user consent with a verifiable audit trail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#0e1530; --card:#121a38; --card2:#0f1730;
+    --line:rgba(148,163,184,.14); --line2:rgba(148,163,184,.22);
+    --txt:#e8edf7; --mut:#9aa6c4; --dim:#6b779a;
+    --brand:#5b8cff; --brand2:#22d3b7; --brand3:#a98bff;
+    --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    --radius:16px; --shadow:0 20px 60px -20px rgba(0,0,0,.6);
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(1000px 600px at 85% -10%, rgba(91,140,255,.18), transparent 60%),
+      radial-gradient(900px 600px at 0% 10%, rgba(34,211,183,.12), transparent 55%),
+      var(--bg);
+    color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  h1,h2,h3,.brandname{font-family:'Sora',sans-serif;letter-spacing:-.02em;line-height:1.1}
+  .chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+    padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--mut);
+    background:rgba(148,163,184,.06)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand2);box-shadow:0 0 0 4px rgba(34,211,183,.18)}
+
+  /* NAV */
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+    background:rgba(11,16,32,.72);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800}
+  .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));color:#06112a;font-weight:800;
+    font-family:'Sora';box-shadow:0 8px 24px -8px rgba(91,140,255,.8)}
+  .brandname{font-size:19px}
+  .navlinks{display:flex;gap:28px;font-size:14.5px;color:var(--mut);font-weight:500}
+  .navlinks a:hover{color:var(--txt)}
+  .navcta{display:flex;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;
+    padding:10px 18px;border-radius:11px;border:1px solid transparent;cursor:pointer;
+    transition:.18s transform,.18s box-shadow,.18s background,.18s border-color;font-family:inherit}
+  .btn:active{transform:translateY(1px)}
+  .btn-p{background:linear-gradient(135deg,var(--brand),#6f7dff);color:#fff;
+    box-shadow:0 10px 30px -10px rgba(91,140,255,.8)}
+  .btn-p:hover{box-shadow:0 14px 36px -10px rgba(91,140,255,1)}
+  .btn-g{background:rgba(148,163,184,.08);color:var(--txt);border-color:var(--line2)}
+  .btn-g:hover{background:rgba(148,163,184,.16)}
+  .btn-ghost{background:transparent;color:var(--mut)}
+  .btn-ghost:hover{color:var(--txt)}
+  @media(max-width:860px){.navlinks{display:none}}
+
+  /* HERO */
+  .hero{padding:72px 0 40px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero h1{font-size:clamp(34px,5vw,56px);font-weight:800;margin:18px 0 18px}
+  .hero h1 .g{background:linear-gradient(120deg,var(--brand2),var(--brand),var(--brand3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:18px;color:var(--mut);max-width:540px;margin-bottom:28px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .trustrow{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap;color:var(--dim);font-size:13px;font-weight:600}
+  .trustrow b{color:var(--txt);font-family:'Sora';font-size:22px;display:block}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:40px 0 20px}}
+
+  /* HERO VISUAL */
+  .visual{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line2);
+    border-radius:22px;padding:20px;box-shadow:var(--shadow);position:relative}
+  .visual .bar{height:9px;border-radius:5px;background:rgba(148,163,184,.12);margin-bottom:12px}
+  .visual .bar.s{width:55%}.visual .bar.m{width:78%}
+  .mockbanner{margin-top:14px;background:#0a1026;border:1px solid var(--line2);border-radius:14px;padding:16px}
+  .mockbanner h4{font-size:14px;font-family:'Sora';margin-bottom:6px}
+  .mockbanner p{font-size:12px;color:var(--mut);margin-bottom:12px}
+  .mockrow{display:flex;gap:8px}
+  .mockrow .mb{flex:1;text-align:center;font-size:12px;font-weight:600;padding:9px;border-radius:9px}
+  .mb1{background:linear-gradient(135deg,var(--brand),#6f7dff);color:#fff}
+  .mb2{background:rgba(148,163,184,.1);color:var(--mut);border:1px solid var(--line2)}
+  .floattag{position:absolute;right:-14px;top:40px;background:var(--card);border:1px solid var(--line2);
+    border-radius:12px;padding:10px 13px;font-size:12px;font-weight:600;box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:8px;animation:bob 4s ease-in-out infinite}
+  .floattag.two{top:auto;bottom:34px;left:-18px;right:auto;animation-delay:1.5s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  /* SECTION */
+  section.pad{padding:64px 0}
+  .shead{text-align:center;max-width:640px;margin:0 auto 44px}
+  .shead h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin:14px 0 12px}
+  .shead p{color:var(--mut);font-size:16.5px}
+
+  /* FEATURES */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .fcard{background:linear-gradient(170deg,var(--card),var(--card2));border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px;transition:.2s;position:relative;overflow:hidden}
+  .fcard:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:var(--shadow)}
+  .ficon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+    margin-bottom:16px;background:rgba(91,140,255,.12);border:1px solid rgba(91,140,255,.25)}
+  .fcard h3{font-size:17px;margin-bottom:8px;font-family:'Sora'}
+  .fcard p{font-size:14px;color:var(--mut)}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+
+  /* DASHBOARD */
+  .dashwrap{background:linear-gradient(170deg,var(--card),var(--card2));border:1px solid var(--line2);
+    border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+  .dashtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+  .dashtop h3{font-size:18px;font-family:'Sora'}
+  .dashtop .sub{font-size:13px;color:var(--dim)}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .tile{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .tile .lab{font-size:12px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:6px}
+  .tile .val{font-family:'Sora';font-size:28px;font-weight:800;margin-top:6px}
+  .tile .delta{font-size:12px;font-weight:600;margin-top:2px}
+  .up{color:var(--ok)}.down{color:var(--bad)}
+  @media(max-width:860px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+  .dashcols{display:grid;grid-template-columns:1fr 1.4fr;gap:18px}
+  @media(max-width:860px){.dashcols{grid-template-columns:1fr}}
+  .panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .panel h4{font-size:14px;font-family:'Sora';margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+  .panel h4 .mini{font-size:11px;color:var(--dim);font-weight:500}
+
+  .pbar{margin-bottom:14px}
+  .pbar .pl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+  .pbar .pl .pct{color:var(--mut);font-weight:600}
+  .track{height:8px;border-radius:6px;background:rgba(148,163,184,.12);overflow:hidden}
+  .fill{height:100%;border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+
+  .logtable{width:100%;border-collapse:collapse;font-size:13px}
+  .logtable th{text-align:left;color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;
+    letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .logtable td{padding:10px;border-bottom:1px solid var(--line);color:var(--mut)}
+  .logtable tr:last-child td{border-bottom:none}
+  .logtable .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--txt)}
+  .badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+  .b-grant{background:rgba(34,197,94,.14);color:#4ade80}
+  .b-partial{background:rgba(245,158,11,.14);color:#fbbf24}
+  .b-reject{background:rgba(239,68,68,.14);color:#f87171}
+  .b-withdraw{background:rgba(148,163,184,.14);color:#cbd5e1}
+
+  footer{border-top:1px solid var(--line);padding:40px 0 60px;margin-top:40px;color:var(--dim);font-size:13.5px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .footlinks{display:flex;gap:22px}
+  .footlinks a:hover{color:var(--txt)}
+</style>
 </head>
 <body>
-  <h1>Hello, I'm Vijay 👋</h1>
-  <p>VAPT Engineer | Ahmedabad</p>
+
+<!-- NAV -->
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">
+        <div class="mark">N</div>
+        <span class="brandname">NIYAM</span>
+      </div>
+      <div class="navlinks">
+        <a href="#features">Platform</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#compliance">Compliance</a>
+      </div>
+      <div class="navcta">
+        <a class="btn btn-p" href="#features">Book a demo</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="chip"><span class="dot"></span> DPDP 2023 · GDPR · ePrivacy ready</span>
+      <h1>Consent that your users <span class="g">trust</span> and your auditors <span class="g">accept</span>.</h1>
+      <p class="lead">NIYAM captures, stores and honours every consent decision with a tamper-evident audit trail — so you collect data lawfully and prove it in seconds.</p>
+      <div class="hero-cta">
+        <a class="btn btn-p" href="#dashboard">See the dashboard ↓</a>
+        <a class="btn btn-g" href="#features">How it works</a>
+      </div>
+      <div class="trustrow">
+        <div><b>4.2B</b> consents processed</div>
+        <div><b>120+</b> jurisdictions mapped</div>
+        <div><b>&lt;40ms</b> consent lookup</div>
+      </div>
+    </div>
+    <div class="visual">
+      <span class="floattag"><span class="dot"></span> Consent stored ✓</span>
+      <span class="floattag two">🔒 Receipt #CR-7F2A</span>
+      <div class="bar m"></div><div class="bar s"></div>
+      <div style="height:120px;border-radius:12px;background:rgba(148,163,184,.06);border:1px solid var(--line);margin:14px 0;display:grid;place-items:center;color:var(--dim);font-size:13px">yourwebsite.com</div>
+      <div class="mockbanner">
+        <h4>🍪 We value your privacy</h4>
+        <p>We use cookies to improve your experience. Choose what you allow.</p>
+        <div class="mockrow">
+          <div class="mb mb1">Accept all</div>
+          <div class="mb mb2">Reject</div>
+          <div class="mb mb2">Settings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="pad wrap" id="features">
+  <div class="shead">
+    <span class="chip"><span class="dot"></span> The platform</span>
+    <h2>One consent layer for every regulation</h2>
+    <p>Drop in a single script. NIYAM handles the banner, the storage, the proof and the withdrawal flow across every property you run.</p>
+  </div>
+  <div class="cards">
+    <div class="fcard"><div class="ficon">🍪</div><h3>Smart consent banner</h3><p>Geo-aware, brandable banner that asks for exactly what each jurisdiction requires — no more, no less.</p></div>
+    <div class="fcard"><div class="ficon">🧾</div><h3>Verifiable receipts</h3><p>Every decision is written to an append-only log with purpose, timestamp, policy version and a unique receipt ID.</p></div>
+    <div class="fcard"><div class="ficon">🔁</div><h3>One-click withdrawal</h3><p>Users re-open preferences and withdraw at any time. Downstream systems are notified instantly.</p></div>
+    <div class="fcard"><div class="ficon">🗺️</div><h3>Jurisdiction mapping</h3><p>Rules for DPDP, GDPR, CCPA and ePrivacy stay current, so consent requests adapt to the visitor automatically.</p></div>
+    <div class="fcard"><div class="ficon">📊</div><h3>Live analytics</h3><p>Watch grant rates, purposes and withdrawals in real time and spot where trust breaks down.</p></div>
+    <div class="fcard"><div class="ficon">🔌</div><h3>Honour everywhere</h3><p>Tag managers, ad pixels and internal services read consent state through one fast API before they ever fire.</p></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="pad wrap" id="dashboard">
+  <div class="shead">
+    <span class="chip"><span class="dot"></span> The control room</span>
+    <h2>The consent control room</h2>
+    <p>Every decision across your properties, rolled up into grant rates, purposes and a verifiable log.</p>
+  </div>
+  <div class="dashwrap">
+    <div class="dashtop">
+      <div><h3>Consent overview</h3><div class="sub">Property: <b style="color:var(--txt)">yourwebsite.com</b> · last 7 days</div></div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="lab">📥 Consents captured</div><div class="val">1,284</div><div class="delta up">+9.4% vs last week</div></div>
+      <div class="tile"><div class="lab">✅ Grant rate</div><div class="val">72%</div><div class="delta up">+3.1% vs last week</div></div>
+      <div class="tile"><div class="lab">🎯 Active purposes</div><div class="val">3 / 4</div><div class="delta" style="color:var(--mut)">most-granted: Analytics</div></div>
+      <div class="tile"><div class="lab">↩️ Withdrawals</div><div class="val">18</div><div class="delta down">1.4% of base</div></div>
+    </div>
+    <div class="dashcols">
+      <div class="panel">
+        <h4>Consent by purpose <span class="mini">% of visitors</span></h4>
+        <div class="pbar"><div class="pl"><span>Strictly necessary</span><span class="pct">100%</span></div><div class="track"><div class="fill" style="width:100%;background:var(--brand2)"></div></div></div>
+        <div class="pbar"><div class="pl"><span>Analytics</span><span class="pct">74%</span></div><div class="track"><div class="fill" style="width:74%;background:var(--brand)"></div></div></div>
+        <div class="pbar"><div class="pl"><span>Marketing</span><span class="pct">51%</span></div><div class="track"><div class="fill" style="width:51%;background:var(--brand3)"></div></div></div>
+        <div class="pbar"><div class="pl"><span>Personalization</span><span class="pct">63%</span></div><div class="track"><div class="fill" style="width:63%;background:#f59e0b"></div></div></div>
+      </div>
+      <div class="panel">
+        <h4>Consent log <span class="mini">append-only · newest first</span></h4>
+        <table class="logtable">
+          <thead><tr><th>Receipt</th><th>Decision</th><th>Purposes</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">CR-6B1E</td><td><span class="badge b-grant">Granted all</span></td><td>4/4</td><td>2 min ago</td></tr>
+            <tr><td class="mono">CR-6B1A</td><td><span class="badge b-partial">Partial</span></td><td>2/4</td><td>5 min ago</td></tr>
+            <tr><td class="mono">CR-6B0F</td><td><span class="badge b-reject">Rejected</span></td><td>1/4</td><td>9 min ago</td></tr>
+            <tr><td class="mono">CR-6AF8</td><td><span class="badge b-withdraw">Withdrawn</span></td><td>1/4</td><td>14 min ago</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="pad wrap" id="compliance">
+  <div class="dashwrap" style="text-align:center;padding:40px 26px">
+    <span class="chip" style="margin-bottom:14px"><span class="dot"></span> Built for the rulebook</span>
+    <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:12px;font-family:'Sora'">NIYAM means "the rule" — and we keep you on the right side of it</h2>
+    <p style="color:var(--mut);max-width:620px;margin:0 auto 26px">From India's DPDP Act to GDPR and CCPA, NIYAM maps the legal basis to every purpose so consent is lawful, granular, and revocable by design.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <span class="chip">🇮🇳 DPDP Act 2023</span>
+      <span class="chip">🇪🇺 GDPR</span>
+      <span class="chip">🇺🇸 CCPA / CPRA</span>
+      <span class="chip">🍪 ePrivacy</span>
+      <span class="chip">🧾 ISO/IEC 29184 receipts</span>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div class="foot">
+    <div class="logo"><div class="mark">N</div><span class="brandname">NIYAM</span></div>
+    <div class="footlinks">
+      <a href="#features">Platform</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#compliance">Compliance</a>
+      <a href="#">Privacy policy</a>
+    </div>
+    <div>© 2026 NIYAM · Demo build</div>
+  </div>
+</footer>
+
+<!-- Consent banner + preferences modal will be added here later -->
+
 </body>
 </html>
