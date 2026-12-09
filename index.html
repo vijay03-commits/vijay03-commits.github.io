@@ -3,333 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NIYAM — Consent Management for DPDP & GDPR</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Test Form</title>
 <style>
-  :root{
-    --navy:#0b3a6f; --blue:#1d5fa8; --link:#1d4ed8;
-    --amber:#f5a524; --amber-d:#e39410;
-    --txt:#111827; --mut:#6b7280; --line:#e5e7eb; --soft:#f3f6fb;
-    --err:#dc2626;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:#fff;line-height:1.55;font-size:15px}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-
-  /* HEADER */
-  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-  nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-  .left{display:flex;align-items:center;gap:36px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--navy)}
-  .mark{width:34px;height:34px;border-radius:8px;background:var(--navy);color:var(--amber);display:grid;place-items:center;font-weight:800}
-  .links{display:flex;gap:26px;font-size:14.5px;color:#374151}
-  .links a:hover,.links a.on{color:var(--link)}
-  .right{display:flex;align-items:center;gap:16px;font-size:14px}
-  .pill{background:#eaf1fb;color:var(--navy);font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:999px}
-  .signin{color:var(--link);text-decoration:underline;font-weight:500}
-
-  /* HERO */
-  .hero{background:linear-gradient(180deg,#0e467f 0%,#0b3a6f 100%);color:#fff;padding:48px 0 64px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-  .tag{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(245,165,36,.6);background:rgba(245,165,36,.12);
-    color:var(--amber);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
-  .hero h1{font-size:46px;line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:18px 0 16px}
-  .hero h1 span{color:var(--amber)}
-  .lead{font-size:17px;color:#d6e2f2;max-width:500px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 26px;max-width:510px}
-  .stat{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);border-radius:10px;padding:14px 16px}
-  .stat b{display:block;font-size:20px}
-  .stat small{color:#b9cbe3;font-size:12.5px}
-  .points{display:flex;flex-wrap:wrap;gap:14px 26px;font-size:14px;color:#d6e2f2;max-width:520px}
-  .points span{display:flex;align-items:center;gap:8px}
-  .points i{color:var(--amber);font-style:normal}
-
-  /* FORM CARD */
-  .card{background:#fff;color:var(--txt);border-radius:14px;padding:26px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45)}
-  .card h2{font-size:21px;font-weight:700}
-  .card .sub{color:var(--mut);font-size:13.5px;margin:2px 0 18px}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
-  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
-  .row .field{margin-bottom:0}
-  .row{margin-bottom:12px}
-  label{font-size:13px;font-weight:600;color:#374151}
-  input,select,textarea{font:inherit;font-size:14px;color:var(--txt);border:1px solid #d1d5db;border-radius:8px;padding:10px 12px;outline:none;background:#fff;width:100%}
-  input:focus,select:focus,textarea:focus{border-color:var(--link);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
-  .pre{display:flex}
-  .pre span{border:1px solid #d1d5db;border-right:none;border-radius:8px 0 0 8px;padding:10px 11px;font-size:14px;color:#374151;background:#f9fafb}
-  .pre input{border-radius:0 8px 8px 0}
-  .err{display:none;font-size:12px;color:var(--err)}
-  .invalid .err{display:block}
-  .invalid input,.invalid select{border-color:var(--err)}
-
-  .consent{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0 18px}
-  .consent h4{font-size:14px;display:flex;align-items:center;gap:7px}
-  .consent>p{font-size:12.5px;color:var(--mut);margin:4px 0 12px}
-  .need{background:var(--soft);border-radius:8px;padding:12px 14px;margin-bottom:12px}
-  .need b.t{font-size:13px;display:block;margin-bottom:6px}
-  .need ul{padding-left:18px;font-size:12.5px;color:#4b5563;margin-bottom:10px}
-  .need li{margin-bottom:4px}
-  .need li b{color:var(--txt)}
-  .ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:500;color:#374151;cursor:pointer}
-  .ck input{width:16px;height:16px;margin-top:2px;flex:none;accent-color:var(--link)}
-  .ck small{display:block;color:var(--mut);font-size:12px;font-weight:400}
-  .opt{margin-top:10px}
-  .btn{width:100%;background:var(--amber);color:#1f2937;border:none;border-radius:8px;padding:13px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
-  .btn:hover{background:var(--amber-d)}
-  .fine{text-align:center;font-size:11.5px;color:var(--mut);margin-top:10px}
-
-  .done{display:none;text-align:center;padding:30px 10px}
-  .done .tick{width:54px;height:54px;border-radius:50%;background:#e8f7ee;color:#16a34a;display:grid;place-items:center;font-size:26px;margin:0 auto 14px}
-  .done h3{font-size:20px;margin-bottom:6px}
-  .done p{color:var(--mut);font-size:14px}
-  .done .rc{display:inline-block;margin-top:14px;background:var(--soft);border-radius:8px;padding:8px 14px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
-
-  /* FEATURES */
-  .sec{padding:64px 0}
-  .sec h2{font-size:28px;text-align:center;margin-bottom:8px}
-  .sec .sp{text-align:center;color:var(--mut);margin-bottom:36px}
-  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .f{border:1px solid var(--line);border-radius:12px;padding:22px}
-  .f .ic{width:40px;height:40px;border-radius:9px;background:#eaf1fb;display:grid;place-items:center;font-size:18px;margin-bottom:12px}
-  .f h3{font-size:16px;margin-bottom:6px}
-  .f p{font-size:14px;color:var(--mut)}
-
-  footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--mut)}
-  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-  .foot div:last-child{display:flex;gap:20px}
-
-  @media(max-width:900px){
-    .grid,.feat{grid-template-columns:1fr}
-    .links,.pill{display:none}
-    .hero h1{font-size:34px}
-  }
-  @media(max-width:520px){ .row{grid-template-columns:1fr} .stats{grid-template-columns:1fr 1fr} }
+  body{font-family:system-ui,sans-serif;background:#f4f6fa;display:grid;place-items:center;min-height:100vh;margin:0}
+  form{background:#fff;padding:28px;border-radius:12px;width:340px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+  h2{margin:0 0 18px;font-size:20px}
+  label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+  input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
+  button{width:100%;margin-top:18px;padding:11px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+  #msg{margin-top:12px;font-size:14px;text-align:center}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <nav>
-      <div class="left">
-        <div class="logo"><div class="mark">N</div>NIYAM</div>
-        <div class="links">
-          <a href="#features">Platform</a>
-          <a href="#form" class="on">Book a demo</a>
-          <a href="#features">Compliance</a>
-          <a href="#footer">Support</a>
-        </div>
-      </div>
-      <div class="right">
-        <span class="pill">DPDP Act 2023 ready</span>
-        <a class="signin" href="#">Sign in</a>
-      </div>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="wrap grid">
-    <div>
-      <span class="tag">★ Built for India's DPDP Act</span>
-      <h1>Collect consent <span>the right way</span>, prove it in seconds</h1>
-      <p class="lead">NIYAM adds a clear consent banner to your website, saves every choice with a receipt, and lets users change their mind any time.</p>
-      <div class="stats">
-        <div class="stat"><b>1 script</b><small>to install</small></div>
-        <div class="stat"><b>&lt;40 ms</b><small>consent lookup</small></div>
-        <div class="stat"><b>100%</b><small>audit trail</small></div>
-      </div>
-      <div class="points">
-        <span><i>✓</i> Purpose-wise consent</span>
-        <span><i>✓</i> One-click withdrawal</span>
-        <span><i>✓</i> Consent receipts</span>
-      </div>
-    </div>
-
-    <div class="card" id="form">
-      <form id="f" novalidate>
-        <h2>Book a free demo</h2>
-        <p class="sub">Takes about 2 minutes. We'll set it up on your own website.</p>
-
-        <div class="field">
-          <label for="name">Full name</label>
-          <input id="name" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Riya Sharma">
-          <span class="err">Please enter your full name.</span>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label for="phone">Mobile number</label>
-            <div class="pre"><span>+91</span><input id="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98xxxxxx10"></div>
-            <span class="err">Enter a valid 10-digit number.</span>
-          </div>
-          <div class="field">
-            <label for="email">Work email</label>
-            <input id="email" type="email" maxlength="100" autocomplete="email" placeholder="you@company.com">
-            <span class="err">Enter a valid email.</span>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label for="dob">Date of birth</label>
-            <input id="dob" type="date" autocomplete="bday">
-            <span class="err">You must be 18 or older.</span>
-          </div>
-          <div class="field">
-            <label for="company">Company name</label>
-            <input id="company" type="text" maxlength="80" autocomplete="organization" placeholder="e.g. Acme Pvt Ltd">
-            <span class="err">Please enter your company name.</span>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="field">
-            <label for="site">Website</label>
-            <input id="site" type="text" inputmode="url" maxlength="120" placeholder="yourwebsite.com">
-            <span class="err">Enter a valid website.</span>
-          </div>
-          <div class="field">
-            <label for="visits">Monthly visitors</label>
-            <select id="visits">
-              <option value="">Select</option>
-              <option>Under 10,000</option>
-              <option>10,000 – 1 lakh</option>
-              <option>1 lakh – 10 lakh</option>
-              <option>10 lakh +</option>
-            </select>
-            <span class="err">Please select one.</span>
-          </div>
-        </div>
-
-        <div class="consent">
-          <h4>🛡 How we use your data</h4>
-          <p>Under India's DPDP Act, 2023 we ask for your consent for each purpose. Optional items are off unless you turn them on.</p>
-          <div class="need field">
-            <b class="t">Needed for your demo request</b>
-            <ul>
-              <li><b>Contacting you.</b> We use your name, phone and email to schedule the demo.</li>
-              <li><b>Setting up the demo.</b> We check your website to prepare a sample banner.</li>
-            </ul>
-            <label class="ck"><input type="checkbox" id="agree"> I agree to the uses listed above.</label>
-            <span class="err">Please agree to continue.</span>
-          </div>
-          <label class="ck opt"><input type="checkbox" id="news"><span>Product updates<small>Occasional emails about new features. Stop any time.</small></span></label>
-          <label class="ck opt"><input type="checkbox" id="wa"><span>Updates on WhatsApp<small>Demo reminders on WhatsApp, in addition to email.</small></span></label>
-        </div>
-
-        <button class="btn" type="submit">Book my demo</button>
-        <p class="fine">We never ask for your OTP, PIN or password.</p>
-      </form>
-
-      <div class="done" id="done">
-        <div class="tick">✓</div>
-        <h3>Thanks, <span id="dName"></span>!</h3>
-        <p>We'll call you within one working day to fix a demo time.</p>
-        <div class="rc">Receipt: <span id="dRc"></span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec wrap" id="features">
-  <h2>Everything you need for consent</h2>
-  <p class="sp">Simple to set up, easy for your users, ready for audits.</p>
-  <div class="feat">
-    <div class="f"><div class="ic">🍪</div><h3>Consent banner</h3><p>A clean, brandable banner that asks only what the law needs.</p></div>
-    <div class="f"><div class="ic">🧾</div><h3>Consent receipts</h3><p>Every choice is saved with purpose, time and a unique receipt ID.</p></div>
-    <div class="f"><div class="ic">🔁</div><h3>Easy withdrawal</h3><p>Users reopen settings and change their choice in one click.</p></div>
-  </div>
-</section>
-
-<footer id="footer">
-  <div class="wrap foot">
-    <div>© 2026 NIYAM</div>
-    <div><a href="#">Privacy policy</a><a href="#">Terms</a><a href="#">privacy@niyam.example</a></div>
-  </div>
-</footer>
+<form id="f">
+  <h2>Test Form</h2>
+  <label>Name</label>  <input id="name" required>
+  <label>Date of birth</label> <input id="dob" type="date" required>
+  <label>Email</label> <input id="email" type="email" required>
+  <label>Phone</label> <input id="phone" type="tel" required>
+  <button type="submit">Save</button>
+  <div id="msg"></div>
+</form>
 
 <script>
-  /* ====== SUPABASE CONFIG — sirf ye 2 lines badalni hain ====== */
-  const SB_URL = 'https://fklwuzkuobcwxmxauxpf.supabase.co';
-  const SB_KEY = 'sb_publishable_G_-wWIDOLivbbi6HKLz30Q_om7wat_5';
-  /* ============================================================ */
+  // ==== Sirf ye 2 lines badlo ====
+  const SB_URL = 'https://ehamgjxxrvujhfieyrlp.supabase.co';
+  const SB_KEY = 'sb_publishable_BD33PlhLqHF9er0ohT0NWg_Y6sa3Trm';
+  // ===============================
 
   const $ = id => document.getElementById(id);
-  const n = new Date(), p = x => String(x).padStart(2, '0');
-  const today = `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}`;
-  $('dob').max = today;
-  $('phone').addEventListener('input', e => e.target.value = e.target.value.replace(/\D/g, ''));
-
-  const age = v => { const [y, m, d] = v.split('-').map(Number); let a = n.getFullYear() - y;
-    if (n.getMonth() + 1 < m || (n.getMonth() + 1 === m && n.getDate() < d)) a--; return a; };
-
-  const rules = {
-    name:    el => /^[\p{L} .'-]{2,60}$/u.test(el.value.trim()),
-    phone:   el => /^[6-9]\d{9}$/.test(el.value),
-    email:   el => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim()),
-    dob:     el => !!el.value && el.value <= today && age(el.value) >= 18 && age(el.value) <= 100,
-    company: el => el.value.trim().length >= 2,
-    site:    el => /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i.test(el.value.trim()),
-    visits:  el => !!el.value,
-    agree:   el => el.checked
-  };
-
-  const check = id => { const ok = rules[id]($(id)); $(id).closest('.field').classList.toggle('invalid', !ok); return ok; };
-  let tried = false;
-  Object.keys(rules).forEach(id => $(id).addEventListener($(id).type === 'checkbox' || $(id).tagName === 'SELECT' ? 'change' : 'input', () => tried && check(id)));
 
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
-    tried = true;
-    const ok = Object.keys(rules).map(check).every(Boolean);
-    if (!ok) { document.querySelector('.invalid input, .invalid select')?.focus(); return; }
+    $('msg').textContent = 'Saving...';
 
-    const receipt = 'CR-' + Array.from(crypto.getRandomValues(new Uint8Array(2)), b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-    const data = {
-      receipt, at: new Date().toISOString(),
-      name: $('name').value.trim(), phone: '+91' + $('phone').value, email: $('email').value.trim(),
-      dob: $('dob').value, company: $('company').value.trim(), website: $('site').value.trim(), visitors: $('visits').value,
-      consent: { demo: true, productUpdates: $('news').checked, whatsapp: $('wa').checked }
-    };
-    // Save to Supabase
-    const btn = $('f').querySelector('.btn');
-    btn.disabled = true; btn.textContent = 'Submitting…';
-    try {
-      const res = await fetch(`${SB_URL}/rest/v1/leads`, {
-        method: 'POST',
-        headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({
-          receipt: data.receipt, name: data.name, phone: data.phone, email: data.email,
-          dob: data.dob, company: data.company, website: data.website, visitors: data.visitors,
-          consent_demo: true,
-          consent_updates: data.consent.productUpdates,
-          consent_whatsapp: data.consent.whatsapp
-        })
-      });
-      if (!res.ok) throw new Error(res.status + ' ' + await res.text());
-    } catch (err) {
-      console.error('Supabase error:', err);
-      alert('Something went wrong. Please try again.');
-      btn.disabled = false; btn.textContent = 'Book my demo';
-      return;
+    const res = await fetch(SB_URL + '/rest/v1/people', {
+      method: 'POST',
+      headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({
+        name: $('name').value,
+        dob: $('dob').value,
+        email: $('email').value,
+        phone: $('phone').value
+      })
+    });
+
+    if (res.ok) {
+      $('msg').textContent = '✅ Saved!';
+      $('f').reset();
+    } else {
+      $('msg').textContent = '❌ Error: ' + res.status + ' ' + await res.text();
     }
-
-    $('dName').textContent = data.name.split(' ')[0];
-    $('dRc').textContent = receipt;
-    $('f').style.display = 'none';
-    $('done').style.display = 'block';
   });
 </script>
-
-<!-- NIYAM Consent -->
-<script
-  src="https://fklwuzkuobcwxmxauxpf.supabase.co/functions/v1/consent-widget-api/widget.js"
-  data-experience="d9c90c8b-0262-4d7e-acdd-94bae2658e67"
-  data-key="npk_e42a69c3cbc24dc2b931fae917f5aabd12c66b94b4e141e5bde82541a380d2ae"
-  async></script>
 </body>
 </html>
