@@ -3,57 +3,252 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Test Form</title>
+<title>Details Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body{font-family:system-ui,sans-serif;background:#f4f6fa;display:grid;place-items:center;min-height:100vh;margin:0}
-  form{background:#fff;padding:28px;border-radius:12px;width:340px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
-  h2{margin:0 0 18px;font-size:20px}
-  label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
-  input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
-  button{width:100%;margin-top:18px;padding:11px;border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
-  #msg{margin-top:12px;font-size:14px;text-align:center}
+  :root{ --navy:#0b3a6f; --blue:#1d5fa8; --link:#2563eb; --amber:#f5a524;
+         --txt:#111827; --mut:#6b7280; --line:#e5e7eb; --soft:#f5f7fb; --err:#dc2626; --ok:#16a34a; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--txt);background:var(--soft);line-height:1.5;font-size:15px}
+
+  .top{background:linear-gradient(180deg,#0e467f,#0b3a6f);color:#fff;padding:48px 20px 120px;text-align:center}
+  .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-bottom:22px}
+  .mark{width:32px;height:32px;border-radius:8px;background:#fff;color:var(--navy);display:grid;place-items:center}
+  .top h1{font-size:32px;font-weight:800;letter-spacing:-.02em}
+  .top p{color:#c9d8ec;margin-top:6px}
+
+  .card{max-width:760px;margin:-90px auto 40px;background:#fff;border-radius:16px;padding:32px;
+        box-shadow:0 20px 50px -20px rgba(11,58,111,.35)}
+  .sec{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;text-transform:uppercase;
+       letter-spacing:.06em;color:var(--navy);margin:26px 0 14px}
+  .sec:first-child{margin-top:0}
+  .sec::after{content:"";flex:1;height:1px;background:var(--line)}
+  .sec .ic{width:28px;height:28px;border-radius:8px;background:#eaf1fb;display:grid;place-items:center;font-size:14px}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+  .full{grid-column:1/-1}
+  .field{display:flex;flex-direction:column;gap:6px}
+  label{font-size:13px;font-weight:600;color:#374151}
+  input,select,textarea{font:inherit;font-size:14px;color:var(--txt);background:#fff;border:1px solid #d1d5db;
+       border-radius:9px;padding:11px 13px;outline:none;width:100%;transition:.15s}
+  textarea{resize:vertical;min-height:80px}
+  input::placeholder,textarea::placeholder{color:#9ca3af}
+  input:focus,select:focus,textarea:focus{border-color:var(--link);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  .pre{display:flex}
+  .pre span{border:1px solid #d1d5db;border-right:0;border-radius:9px 0 0 9px;padding:11px 12px;background:#f9fafb;color:#374151;font-size:14px}
+  .pre input{border-radius:0 9px 9px 0}
+  .err{display:none;font-size:12px;color:var(--err)}
+  .invalid .err{display:block}
+  .invalid input{border-color:var(--err)}
+  .hint{font-size:12px;color:var(--mut)}
+
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;
+        padding-top:20px;border-top:1px solid var(--line)}
+  .foot small{color:var(--mut);font-size:12.5px}
+  .btns{display:flex;gap:10px}
+  .btn{border:0;border-radius:9px;padding:12px 22px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+  .btn-p{background:var(--amber);color:#1f2937}
+  .btn-p:hover{background:#e39410}
+  .btn-p:disabled{opacity:.6;cursor:wait}
+  .btn-g{background:#f3f4f6;color:#374151}
+  .btn-g:hover{background:#e5e7eb}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;
+         background:#111827;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;font-weight:500;
+         transition:.25s;pointer-events:none;max-width:90vw}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.ok{background:var(--ok)} .toast.bad{background:var(--err)}
+
+  @media(max-width:640px){ .grid{grid-template-columns:1fr} .card{padding:22px;margin-top:-80px} .top h1{font-size:26px} }
 </style>
 </head>
 <body>
 
-<form id="f">
-  <h2>Test Form</h2>
-  <label>Name</label>  <input id="name" required>
-  <label>Date of birth</label> <input id="dob" type="date" required>
-  <label>Email</label> <input id="email" type="email" required>
-  <label>Phone</label> <input id="phone" type="tel" required>
-  <button type="submit">Save</button>
-  <div id="msg"></div>
+<div class="top">
+  <div class="logo"><div class="mark">N</div>NIYAM</div>
+  <h1>Fill your details</h1>
+  <p>Every field is optional. Fill only what you want.</p>
+</div>
+
+<form class="card" id="f" novalidate>
+
+  <div class="sec"><span class="ic">👤</span>Personal</div>
+  <div class="grid">
+    <div class="field full">
+      <label for="name">Full name</label>
+      <input id="name" maxlength="80" placeholder="e.g. Riya Sharma" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="dob">Date of birth</label>
+      <input id="dob" type="date" autocomplete="bday">
+    </div>
+    <div class="field">
+      <label for="gender">Gender</label>
+      <select id="gender">
+        <option value="">Select</option>
+        <option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="occupation">Occupation</label>
+      <input id="occupation" maxlength="60" placeholder="e.g. Software engineer">
+    </div>
+    <div class="field">
+      <label for="company">Company / College</label>
+      <input id="company" maxlength="80" placeholder="e.g. Acme Pvt Ltd">
+    </div>
+  </div>
+
+  <div class="sec"><span class="ic">📞</span>Contact</div>
+  <div class="grid">
+    <div class="field">
+      <label for="phone">Mobile number</label>
+      <div class="pre"><span>+91</span><input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="98xxxxxx10" autocomplete="tel-national"></div>
+      <span class="err">Enter a valid 10-digit number.</span>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" type="email" maxlength="100" placeholder="you@example.com" autocomplete="email">
+      <span class="err">Enter a valid email.</span>
+    </div>
+  </div>
+
+  <div class="sec"><span class="ic">🏠</span>Address</div>
+  <div class="grid">
+    <div class="field full">
+      <label for="address">Address</label>
+      <textarea id="address" maxlength="250" placeholder="House no, street, area" autocomplete="street-address"></textarea>
+    </div>
+    <div class="field">
+      <label for="city">City</label>
+      <input id="city" maxlength="50" placeholder="e.g. Ahmedabad" autocomplete="address-level2">
+    </div>
+    <div class="field">
+      <label for="state">State</label>
+      <select id="state">
+        <option value="">Select</option>
+        <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option>
+        <option>Chhattisgarh</option><option>Delhi</option><option>Goa</option><option>Gujarat</option><option>Haryana</option>
+        <option>Himachal Pradesh</option><option>Jammu &amp; Kashmir</option><option>Jharkhand</option><option>Karnataka</option>
+        <option>Kerala</option><option>Ladakh</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option>
+        <option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+        <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option>
+        <option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Other</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="pincode">PIN code</label>
+      <input id="pincode" inputmode="numeric" maxlength="6" placeholder="380001" autocomplete="postal-code">
+      <span class="err">PIN code must be 6 digits.</span>
+    </div>
+  </div>
+
+  <div class="sec"><span class="ic">🪪</span>Identity</div>
+  <div class="grid">
+    <div class="field">
+      <label for="pan">PAN number</label>
+      <input id="pan" maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase">
+      <span class="err">PAN format: ABCDE1234F</span>
+    </div>
+    <div class="field">
+      <label for="aadhaar">Aadhaar number</label>
+      <input id="aadhaar" inputmode="numeric" maxlength="14" placeholder="1234 5678 9012">
+      <span class="err">Aadhaar must be 12 digits.</span>
+    </div>
+  </div>
+
+  <div class="sec"><span class="ic">📝</span>Other</div>
+  <div class="grid">
+    <div class="field full">
+      <label for="notes">Notes</label>
+      <textarea id="notes" maxlength="500" placeholder="Anything else you want to add"></textarea>
+    </div>
+  </div>
+
+  <div class="foot">
+    <small>🔒 Your data is stored securely. Fill at least one field.</small>
+    <div class="btns">
+      <button class="btn btn-g" type="reset">Clear</button>
+      <button class="btn btn-p" type="submit">Save details</button>
+    </div>
+  </div>
 </form>
 
+<div class="toast" id="toast"></div>
+
 <script>
-  // ==== Sirf ye 2 lines badlo ====
+  // ==== Supabase config ====
   const SB_URL = 'https://ehamgjxxrvujhfieyrlp.supabase.co';
   const SB_KEY = 'sb_publishable_BD33PlhLqHF9er0ohT0NWg_Y6sa3Trm';
-  // ===============================
+  // =========================
 
   const $ = id => document.getElementById(id);
+  const ids = ['name','dob','gender','occupation','company','phone','email','address','city','state','pincode','pan','aadhaar','notes'];
+
+  // Date max = today
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  $('dob').max = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+
+  // Input helpers
+  const digits = el => el.addEventListener('input', () => el.value = el.value.replace(/\D/g,''));
+  digits($('phone')); digits($('pincode'));
+  $('pan').addEventListener('input', e => e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''));
+  $('aadhaar').addEventListener('input', e => {
+    const v = e.target.value.replace(/\D/g,'').slice(0,12);
+    e.target.value = v.replace(/(\d{4})(?=\d)/g,'$1 ');
+  });
+
+  // Optional fields: only check format if something is typed
+  const rules = {
+    phone:   v => /^[6-9]\d{9}$/.test(v),
+    email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v),
+    pincode: v => /^\d{6}$/.test(v),
+    pan:     v => /^[A-Z]{5}\d{4}[A-Z]$/.test(v),
+    aadhaar: v => /^\d{12}$/.test(v.replace(/\s/g,''))
+  };
+  const check = id => {
+    const v = $(id).value.trim();
+    const ok = !v || rules[id](v);
+    $(id).closest('.field').classList.toggle('invalid', !ok);
+    return ok;
+  };
+  Object.keys(rules).forEach(id => $(id).addEventListener('blur', () => check(id)));
+
+  const toast = (msg, type) => {
+    const t = $('toast'); t.textContent = msg; t.className = 'toast show ' + type;
+    clearTimeout(t._h); t._h = setTimeout(() => t.className = 'toast', 3000);
+  };
+
+  $('f').addEventListener('reset', () => document.querySelectorAll('.invalid').forEach(f => f.classList.remove('invalid')));
 
   $('f').addEventListener('submit', async e => {
     e.preventDefault();
-    $('msg').textContent = 'Saving...';
+    if (!Object.keys(rules).map(check).every(Boolean)) { toast('Please fix the highlighted fields', 'bad'); return; }
 
-    const res = await fetch(SB_URL + '/rest/v1/people', {
-      method: 'POST',
-      headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-      body: JSON.stringify({
-        name: $('name').value,
-        dob: $('dob').value,
-        email: $('email').value,
-        phone: $('phone').value
-      })
-    });
+    const row = {};
+    ids.forEach(id => { const v = $(id).value.trim(); row[id] = v || null; });
+    if (row.phone)   row.phone = '+91' + row.phone;
+    if (row.aadhaar) row.aadhaar = row.aadhaar.replace(/\s/g,'');
+    if (Object.values(row).every(v => v === null)) { toast('Fill at least one field', 'bad'); return; }
 
-    if (res.ok) {
-      $('msg').textContent = '✅ Saved!';
+    const btn = $('f').querySelector('.btn-p');
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      const res = await fetch(SB_URL + '/rest/v1/people', {
+        method: 'POST',
+        headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(row)
+      });
+      if (!res.ok) throw new Error(res.status + ' ' + await res.text());
+      toast('✅ Saved successfully!', 'ok');
       $('f').reset();
-    } else {
-      $('msg').textContent = '❌ Error: ' + res.status + ' ' + await res.text();
+    } catch (err) {
+      console.error(err);
+      toast('❌ ' + err.message, 'bad');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Save details';
     }
   });
 </script>
