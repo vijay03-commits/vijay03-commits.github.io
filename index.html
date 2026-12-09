@@ -253,6 +253,11 @@
 </footer>
 
 <script>
+  /* ====== SUPABASE CONFIG — sirf ye 2 lines badalni hain ====== */
+  const SB_URL = 'https://fklwuzkuobcwxmxauxpf.supabase.co';
+  const SB_KEY = 'sb_publishable_G_-wWIDOLivbbi6HKLz30Q_om7wat_5';
+  /* ============================================================ */
+
   const $ = id => document.getElementById(id);
   const n = new Date(), p = x => String(x).padStart(2, '0');
   const today = `${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}`;
@@ -277,7 +282,7 @@
   let tried = false;
   Object.keys(rules).forEach(id => $(id).addEventListener($(id).type === 'checkbox' || $(id).tagName === 'SELECT' ? 'change' : 'input', () => tried && check(id)));
 
-  $('f').addEventListener('submit', e => {
+  $('f').addEventListener('submit', async e => {
     e.preventDefault();
     tried = true;
     const ok = Object.keys(rules).map(check).every(Boolean);
@@ -290,7 +295,28 @@
       dob: $('dob').value, company: $('company').value.trim(), website: $('site').value.trim(), visitors: $('visits').value,
       consent: { demo: true, productUpdates: $('news').checked, whatsapp: $('wa').checked }
     };
-    // TODO: send `data` to your backend (validate again on the server)
+    // Save to Supabase
+    const btn = $('f').querySelector('.btn');
+    btn.disabled = true; btn.textContent = 'Submitting…';
+    try {
+      const res = await fetch(`${SB_URL}/rest/v1/leads`, {
+        method: 'POST',
+        headers: { apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          receipt: data.receipt, name: data.name, phone: data.phone, email: data.email,
+          dob: data.dob, company: data.company, website: data.website, visitors: data.visitors,
+          consent_demo: true,
+          consent_updates: data.consent.productUpdates,
+          consent_whatsapp: data.consent.whatsapp
+        })
+      });
+      if (!res.ok) throw new Error(res.status + ' ' + await res.text());
+    } catch (err) {
+      console.error('Supabase error:', err);
+      alert('Something went wrong. Please try again.');
+      btn.disabled = false; btn.textContent = 'Book my demo';
+      return;
+    }
 
     $('dName').textContent = data.name.split(' ')[0];
     $('dRc').textContent = receipt;
@@ -299,12 +325,11 @@
   });
 </script>
 
-  <!-- NIYAM Consent -->
+<!-- NIYAM Consent -->
 <script
   src="https://fklwuzkuobcwxmxauxpf.supabase.co/functions/v1/consent-widget-api/widget.js"
-  data-experience="91248a40-e307-454e-91c9-b17a3d37b9b5"
-  data-key="npk_4ca8a06fc83c4747921d11aa11646169151f1bec269f473fb4ed5c312c8b036b"
+  data-experience="d9c90c8b-0262-4d7e-acdd-94bae2658e67"
+  data-key="npk_e42a69c3cbc24dc2b931fae917f5aabd12c66b94b4e141e5bde82541a380d2ae"
   async></script>
-
 </body>
 </html>
