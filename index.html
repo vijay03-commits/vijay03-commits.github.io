@@ -151,6 +151,79 @@
   .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
   .footlinks{display:flex;gap:22px}
   .footlinks a:hover{color:var(--txt)}
+
+  /* SIGN-UP FORM */
+  .formgrid{display:grid;grid-template-columns:.78fr 1.22fr;gap:22px;align-items:start}
+  @media(max-width:860px){.formgrid{grid-template-columns:1fr}}
+  .notice{background:linear-gradient(170deg,var(--card),var(--card2));border:1px solid var(--line2);
+    border-radius:22px;padding:24px;position:sticky;top:90px}
+  @media(max-width:860px){.notice{position:static}}
+  .notice h3{font-size:17px;font-family:'Sora';margin-bottom:8px}
+  .notice>p{font-size:13.5px;color:var(--mut);margin-bottom:18px}
+  .notice ul{list-style:none;display:grid;gap:14px}
+  .notice li{display:flex;gap:12px;font-size:13px;color:var(--mut);line-height:1.5}
+  .notice li .ni{width:32px;height:32px;flex:none;border-radius:9px;display:grid;place-items:center;
+    background:rgba(91,140,255,.12);border:1px solid rgba(91,140,255,.25)}
+  .notice li b{display:block;color:var(--txt);font-size:13.5px;margin-bottom:1px}
+
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  @media(max-width:600px){.fgrid{grid-template-columns:1fr}}
+  .full{grid-column:1/-1}
+  .fsec{grid-column:1/-1;font-family:'Sora';font-size:12.5px;font-weight:700;color:var(--txt);
+    text-transform:uppercase;letter-spacing:.07em;padding-top:14px;border-top:1px solid var(--line);margin-top:4px}
+  .fsec:first-child{border-top:none;padding-top:0;margin-top:0}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .field label{font-size:12.5px;font-weight:600;color:var(--mut)}
+  .req{color:#f87171}
+  .field input:not([type=checkbox]),.field select,.field textarea{width:100%;font:inherit;font-size:14px;
+    color:var(--txt);background:var(--bg2);border:1px solid var(--line2);border-radius:10px;padding:11px 13px;
+    outline:none;transition:.15s border-color,.15s box-shadow;color-scheme:dark}
+  .field textarea{resize:vertical;min-height:100px}
+  .field input::placeholder,.field textarea::placeholder{color:var(--dim)}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(91,140,255,.18)}
+  .field.invalid input:not([type=checkbox]),.field.invalid select,.field.invalid textarea{
+    border-color:var(--bad);box-shadow:0 0 0 3px rgba(239,68,68,.12)}
+  .err{display:none;font-size:11.5px;color:#f87171}
+  .field.invalid .err{display:block}
+  .hint{font-size:11.5px;color:var(--brand2);font-weight:600}
+  .phone{display:flex;gap:8px}
+  .phone select{width:108px;flex:none}
+
+  .checks{display:flex;flex-wrap:wrap;gap:8px}
+  label.chk{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;
+    border:1px solid var(--line2);background:rgba(148,163,184,.06);font-size:13px;font-weight:500;
+    color:var(--mut);cursor:pointer;transition:.15s}
+  label.chk:hover{border-color:var(--brand)}
+  label.chk:has(input:checked){border-color:var(--brand);background:rgba(91,140,255,.14);color:var(--txt)}
+  label.ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:500;color:var(--mut);
+    cursor:pointer;line-height:1.55}
+  label.ck b{color:var(--txt)}
+  label.ck a{color:var(--brand);text-decoration:underline}
+  .field input[type=checkbox]{accent-color:var(--brand);width:16px;height:16px;flex:none;margin-top:2px;cursor:pointer}
+  label.chk input[type=checkbox]{margin-top:0;width:15px;height:15px}
+
+  .consentbox{grid-column:1/-1;display:grid;gap:12px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:12px;padding:16px}
+  .guardian{grid-column:1/-1;display:none;grid-template-columns:1fr 1fr;gap:14px 18px;
+    background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:16px}
+  .guardian.show{display:grid}
+  @media(max-width:600px){.guardian{grid-template-columns:1fr}}
+  .gtitle{grid-column:1/-1;font-size:13px;font-weight:600;color:#fbbf24}
+  .formfoot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px}
+  .formfoot small{color:var(--dim);font-size:12px}
+
+  .success{display:none;text-align:center;padding:26px 8px}
+  .success.show{display:block}
+  .success .tick{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+    font-size:26px;font-weight:800;color:#06112a;background:linear-gradient(135deg,var(--brand2),var(--ok))}
+  .success h3{font-family:'Sora';font-size:22px;margin-bottom:8px}
+  .success>p{color:var(--mut);font-size:14.5px;margin-bottom:20px}
+  .rcpt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:left;margin:0 auto 22px;max-width:580px}
+  @media(max-width:600px){.rcpt{grid-template-columns:1fr}}
+  .rcpt div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .rcpt span{display:block;font-size:11px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .rcpt b{font-size:13.5px;color:var(--txt);word-break:break-word}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 </style>
 </head>
 <body>
@@ -167,9 +240,10 @@
         <a href="#features">Platform</a>
         <a href="#dashboard">Dashboard</a>
         <a href="#compliance">Compliance</a>
+        <a href="#signup">Get started</a>
       </div>
       <div class="navcta">
-        <a class="btn btn-p" href="#features">Book a demo</a>
+        <a class="btn btn-p" href="#signup">Book a demo</a>
       </div>
     </nav>
   </div>
@@ -284,6 +358,206 @@
   </div>
 </section>
 
+<!-- SIGN-UP / DATA FORM -->
+<section class="pad wrap" id="signup">
+  <div class="shead">
+    <span class="chip"><span class="dot"></span> Get started</span>
+    <h2>Tell us about you</h2>
+    <p>Share a few details and we'll set up a NIYAM demo for your properties. We only ask for what we need, and you can withdraw consent at any time.</p>
+  </div>
+
+  <div class="formgrid">
+    <!-- Privacy notice (DPDP Act 2023, Sec. 5) -->
+    <aside class="notice">
+      <h3>🧾 Privacy notice</h3>
+      <p>Before you share anything, here's exactly how your data will be used.</p>
+      <ul>
+        <li><span class="ni">🎯</span><div><b>Purpose</b>To schedule your demo and reply to your request. Marketing only if you opt in.</div></li>
+        <li><span class="ni">⏳</span><div><b>Retention</b>Deleted 12 months after your last interaction, or sooner on request.</div></li>
+        <li><span class="ni">🔁</span><div><b>Your rights</b>Access, correct, erase, or withdraw consent at any time.</div></li>
+        <li><span class="ni">👶</span><div><b>Under 18?</b>We need verifiable consent from a parent or lawful guardian (DPDP Act, Sec. 9).</div></li>
+        <li><span class="ni">📮</span><div><b>Questions &amp; grievances</b>privacy@niyam.example</div></li>
+      </ul>
+    </aside>
+
+    <div class="dashwrap" style="padding:26px">
+      <form id="signupForm" novalidate>
+        <div class="fgrid">
+
+          <div class="fsec">About you</div>
+
+          <div class="field">
+            <label for="fullName">Full name <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Aarav Sharma">
+            <span class="err">Enter your full name (letters only, 2–60 characters).</span>
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of birth <span class="req">*</span></label>
+            <input id="dob" name="dob" type="date" autocomplete="bday">
+            <span class="hint" id="ageHint"></span>
+            <span class="err">Enter a valid date of birth (not in the future).</span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span class="req">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="you@company.com">
+            <span class="err">Enter a valid email address.</span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile number <span class="req">*</span></label>
+            <div class="phone">
+              <select id="phoneCode" name="phoneCode" aria-label="Country code">
+                <option value="+91" selected>🇮🇳 +91</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+65">🇸🇬 +65</option>
+                <option value="+971">🇦🇪 +971</option>
+                <option value="+61">🇦🇺 +61</option>
+              </select>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="98765 43210">
+            </div>
+            <span class="err">Enter a valid mobile number (10 digits for India, starting 6–9).</span>
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="">Prefer not to say</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Non-binary</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="country">Country <span class="req">*</span></label>
+            <select id="country" name="country" autocomplete="country-name">
+              <option value="India" selected>India</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Germany</option>
+              <option>France</option>
+              <option>Singapore</option>
+              <option>United Arab Emirates</option>
+              <option>Australia</option>
+              <option>Canada</option>
+              <option>Other</option>
+            </select>
+            <span class="err">Select your country.</span>
+          </div>
+
+          <div class="field">
+            <label for="city">City <span class="req">*</span></label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="50" placeholder="e.g. Ahmedabad">
+            <span class="err">Enter your city.</span>
+          </div>
+
+          <div class="field">
+            <label for="jobTitle">Job title</label>
+            <input id="jobTitle" name="jobTitle" type="text" autocomplete="organization-title" maxlength="60" placeholder="e.g. Data Protection Officer">
+          </div>
+
+          <!-- Shown only when age < 18 -->
+          <div class="guardian" id="guardianBox">
+            <div class="gtitle">👶 You're under 18, so a parent or lawful guardian must give consent (DPDP Act, Sec. 9).</div>
+            <div class="field">
+              <label for="gName">Parent / guardian name <span class="req">*</span></label>
+              <input id="gName" name="gName" type="text" maxlength="60" placeholder="Full name">
+              <span class="err">Enter the parent/guardian's full name.</span>
+            </div>
+            <div class="field">
+              <label for="gEmail">Parent / guardian email <span class="req">*</span></label>
+              <input id="gEmail" name="gEmail" type="email" maxlength="100" placeholder="parent@email.com">
+              <span class="err">Enter a valid email, different from yours.</span>
+            </div>
+            <div class="field full">
+              <label class="ck"><input type="checkbox" id="gConsent" name="gConsent"> <span>I am the parent or lawful guardian, and I consent to this data being processed for the purpose above.</span></label>
+              <span class="err">Guardian consent is required.</span>
+            </div>
+          </div>
+
+          <div class="fsec">Your organisation</div>
+
+          <div class="field">
+            <label for="organisation">Organisation</label>
+            <input id="organisation" name="organisation" type="text" autocomplete="organization" maxlength="80" placeholder="Company name">
+          </div>
+
+          <div class="field">
+            <label for="companySize">Company size</label>
+            <select id="companySize" name="companySize">
+              <option value="">Select…</option>
+              <option>1–10</option>
+              <option>11–50</option>
+              <option>51–200</option>
+              <option>201–1,000</option>
+              <option>1,000+</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="120" placeholder="yourwebsite.com">
+            <span class="err">Enter a valid website, e.g. yourwebsite.com</span>
+          </div>
+
+          <div class="field full">
+            <label>Regulations you need to comply with</label>
+            <div class="checks">
+              <label class="chk"><input type="checkbox" name="regulations" value="DPDP"> 🇮🇳 DPDP</label>
+              <label class="chk"><input type="checkbox" name="regulations" value="GDPR"> 🇪🇺 GDPR</label>
+              <label class="chk"><input type="checkbox" name="regulations" value="CCPA/CPRA"> 🇺🇸 CCPA / CPRA</label>
+              <label class="chk"><input type="checkbox" name="regulations" value="ePrivacy"> 🍪 ePrivacy</label>
+              <label class="chk"><input type="checkbox" name="regulations" value="Not sure"> 🤔 Not sure yet</label>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="message">What do you need help with?</label>
+            <textarea id="message" name="message" maxlength="500" placeholder="Tell us about your properties, traffic, current consent setup…"></textarea>
+            <span class="hint" id="msgCount" style="color:var(--dim);text-align:right">0 / 500</span>
+          </div>
+
+          <div class="fsec">Consent</div>
+
+          <div class="consentbox">
+            <div class="field">
+              <label class="ck"><input type="checkbox" id="consentRequest" name="consentRequest"> <span><b>Required:</b> I agree to NIYAM processing the details above to respond to my demo request, as described in the <a href="#signup">privacy notice</a>.</span></label>
+              <span class="err">You need to agree to this so we can respond.</span>
+            </div>
+            <div class="field">
+              <label class="ck"><input type="checkbox" id="consentMarketing" name="consentMarketing"> <span><b>Optional:</b> Send me product updates and compliance news by email. You can unsubscribe at any time.</span></label>
+            </div>
+          </div>
+
+          <div class="formfoot">
+            <small><span class="req">*</span> Required fields · Policy v1.0</small>
+            <button class="btn btn-p" type="submit">Submit details →</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Success state -->
+      <div class="success" id="successBox" aria-live="polite">
+        <div class="tick">✓</div>
+        <h3>Thanks, <span id="sName"></span>! Your request is in.</h3>
+        <p>We'll reach out at <span id="sEmail" style="color:var(--txt)"></span> within one business day.</p>
+        <div class="rcpt">
+          <div><span>Consent receipt</span><b id="sReceipt" class="mono"></b></div>
+          <div><span>Recorded at</span><b id="sTime"></b></div>
+          <div><span>Purposes</span><b id="sPurposes"></b></div>
+        </div>
+        <button class="btn btn-g" id="againBtn" type="button">Submit another response</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer class="wrap">
   <div class="foot">
     <div class="logo"><div class="mark">N</div><span class="brandname">NIYAM</span></div>
@@ -291,6 +565,7 @@
       <a href="#features">Platform</a>
       <a href="#dashboard">Dashboard</a>
       <a href="#compliance">Compliance</a>
+      <a href="#signup">Get started</a>
       <a href="#">Privacy policy</a>
     </div>
     <div>© 2026 NIYAM · Demo build</div>
@@ -304,6 +579,169 @@
   data-key="npk_e42a69c3cbc24dc2b931fae917f5aabd12c66b94b4e141e5bde82541a380d2ae"
   async></script>
 <!-- Consent banner + preferences modal will be added here later -->
+
+<!-- Sign-up form logic -->
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const form = $('signupForm');
+  const successBox = $('successBox');
+  const guardianBox = $('guardianBox');
+
+  // Today's date in LOCAL time (toISOString would shift to UTC)
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  const todayISO = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  $('dob').max = todayISO;
+  $('dob').min = '1900-01-01';
+
+  const ageFrom = v => {
+    if (!v) return null;
+    const [y, m, d] = v.split('-').map(Number);
+    let age = now.getFullYear() - y;
+    const mm = now.getMonth() + 1;
+    if (mm < m || (mm === m && now.getDate() < d)) age--;
+    return age;
+  };
+  const dobValid = v => !!v && v >= '1900-01-01' && v <= todayISO;
+  const isMinor = () => { const v = $('dob').value; return dobValid(v) && ageFrom(v) < 18; };
+
+  const NAME  = /^[\p{L}\p{M} .'-]{2,60}$/u;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const URL_  = /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i;
+  const phoneRules = { '+91': /^[6-9]\d{9}$/, '+1': /^\d{10}$/, '+44': /^\d{10}$/ };
+  const cleanPhone = v => v.replace(/[\s-]/g, '');
+
+  // Each rule returns true when the field is valid
+  const rules = {
+    fullName:       v => NAME.test(v.trim()),
+    dob:            v => dobValid(v),
+    email:          v => EMAIL.test(v.trim()),
+    phone:          v => (phoneRules[$('phoneCode').value] || /^\d{6,14}$/).test(cleanPhone(v)),
+    country:        v => !!v,
+    city:           v => NAME.test(v.trim()),
+    website:        v => !v.trim() || URL_.test(v.trim()),
+    gName:          v => !isMinor() || NAME.test(v.trim()),
+    gEmail:         v => !isMinor() || (EMAIL.test(v.trim()) && v.trim().toLowerCase() !== $('email').value.trim().toLowerCase()),
+    gConsent:  (v, el) => !isMinor() || el.checked,
+    consentRequest: (v, el) => el.checked
+  };
+
+  const check = id => {
+    const el = $(id);
+    const ok = rules[id](el.value, el);
+    el.closest('.field').classList.toggle('invalid', !ok);
+    return ok;
+  };
+
+  // Age hint + guardian section
+  const updateAge = () => {
+    const v = $('dob').value;
+    const ok = dobValid(v);
+    $('ageHint').textContent = ok ? `Age: ${ageFrom(v)}` : '';
+    const minor = ok && ageFrom(v) < 18;
+    guardianBox.classList.toggle('show', minor);
+    if (!minor) guardianBox.querySelectorAll('.field').forEach(f => f.classList.remove('invalid'));
+  };
+  $('dob').addEventListener('input', updateAge);
+  $('dob').addEventListener('change', updateAge);
+
+  // Country -> phone code
+  const codes = { 'India':'+91', 'United States':'+1', 'Canada':'+1', 'United Kingdom':'+44', 'Germany':'+49',
+                  'France':'+33', 'Singapore':'+65', 'United Arab Emirates':'+971', 'Australia':'+61' };
+  $('country').addEventListener('change', e => {
+    if (codes[e.target.value]) $('phoneCode').value = codes[e.target.value];
+    if (tried) check('phone');
+  });
+  $('phoneCode').addEventListener('change', () => { if (tried) check('phone'); });
+
+  // Phone: digits, spaces and dashes only
+  $('phone').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^\d\s-]/g, ''); });
+
+  // Message counter
+  $('message').addEventListener('input', e => { $('msgCount').textContent = `${e.target.value.length} / 500`; });
+
+  // Live validation (after first submit, or on blur once something is typed)
+  let tried = false;
+  Object.keys(rules).forEach(id => {
+    const el = $(id);
+    const evt = (el.type === 'checkbox' || el.tagName === 'SELECT') ? 'change' : 'input';
+    el.addEventListener(evt, () => { if (tried) check(id); });
+    if (el.type !== 'checkbox') el.addEventListener('blur', () => { if (el.value.trim()) check(id); });
+  });
+
+  const receiptId = () =>
+    'CR-' + Array.from(crypto.getRandomValues(new Uint8Array(2)), b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    tried = true;
+    const results = Object.keys(rules).map(check);
+    if (results.includes(false)) {
+      const first = form.querySelector('.field.invalid input, .field.invalid select, .field.invalid textarea');
+      if (first) first.focus();
+      return;
+    }
+
+    const fd = new FormData(form);
+    const t = s => (fd.get(s) || '').toString().trim();
+    const minor = isMinor();
+
+    const payload = {
+      receipt: receiptId(),
+      submittedAt: new Date().toISOString(),
+      fullName: t('fullName'),
+      dob: t('dob'),
+      email: t('email').toLowerCase(),
+      phone: `${t('phoneCode')} ${cleanPhone(t('phone'))}`,
+      gender: t('gender') || null,
+      country: t('country'),
+      city: t('city'),
+      jobTitle: t('jobTitle') || null,
+      organisation: t('organisation') || null,
+      companySize: t('companySize') || null,
+      website: t('website') || null,
+      regulations: fd.getAll('regulations'),
+      message: t('message') || null,
+      guardian: minor ? { name: t('gName'), email: t('gEmail').toLowerCase(), consent: true } : null,
+      consent: {
+        demoRequest: true,
+        marketing: fd.get('consentMarketing') === 'on',
+        policyVersion: 'v1.0'
+      }
+    };
+
+    // TODO: send `payload` to your backend (validate again on the server!)
+    // fetch('https://YOUR-BACKEND/api/leads', {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify(payload)
+    // });
+
+    // Show success (textContent only — never innerHTML with user input)
+    $('sName').textContent = payload.fullName.split(' ')[0];
+    $('sEmail').textContent = payload.email;
+    $('sReceipt').textContent = payload.receipt;
+    $('sTime').textContent = new Date(payload.submittedAt).toLocaleString();
+    $('sPurposes').textContent = payload.consent.marketing ? 'Demo request, Marketing' : 'Demo request';
+
+    form.hidden = true;
+    successBox.classList.add('show');
+    successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  $('againBtn').addEventListener('click', () => {
+    form.reset();
+    tried = false;
+    form.querySelectorAll('.field.invalid').forEach(f => f.classList.remove('invalid'));
+    $('msgCount').textContent = '0 / 500';
+    updateAge();
+    successBox.classList.remove('show');
+    form.hidden = false;
+    $('fullName').focus();
+  });
+})();
+</script>
 
 </body>
 </html>
