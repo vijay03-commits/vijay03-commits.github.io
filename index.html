@@ -233,6 +233,10 @@
     if (row.aadhaar) row.aadhaar = row.aadhaar.replace(/\s/g,'');
     if (Object.values(row).every(v => v === null)) { toast('Fill at least one field', 'bad'); return; }
 
+    // NIYAM link: same ID goes into Supabase row + NIYAM consent record
+    const pid = crypto.randomUUID();
+    row.principal_id = pid;
+
     const btn = $('f').querySelector('.btn-p');
     btn.disabled = true; btn.textContent = 'Saving…';
     try {
@@ -242,6 +246,10 @@
         body: JSON.stringify(row)
       });
       if (!res.ok) throw new Error(res.status + ' ' + await res.text());
+      // Tell NIYAM who this person is, so the next Accept/Reject is saved against them
+      if (window.NiyamConsent && window.NiyamConsent.identify) {
+        window.NiyamConsent.identify(pid, row.email);
+      }
       toast('✅ Saved successfully!', 'ok');
       $('f').reset();
     } catch (err) {
